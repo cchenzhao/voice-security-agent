@@ -3,7 +3,7 @@ import numpy as np
 from pathlib import Path
 from dataclasses import dataclass
 MODEL_DIR=Path(__file__).resolve().parent/'model'
-THRESHOLD=0.9498332142829895
+THRESHOLD=0.9507583975791931  # MiniLM v2, chosen on validation (Proj/Final/training/runs/minilm_v2/chosen.json)
 LOW_RISK=0.10
 @dataclass
 class PolicyReply:
@@ -125,7 +125,8 @@ class Harness:
         import onnxruntime as ort
         from tokenizers import Tokenizer
         self.tokenizer = Tokenizer.from_file(str(MODEL_DIR / 'tokenizer.json'))
-        self.tokenizer.enable_truncation(max_length=192, strategy='only_first')
+        # v2 reads up to 512 tokens and drops the oldest history first, as in training.
+        self.tokenizer.enable_truncation(max_length=512, strategy='only_first', direction='left')
         options=ort.SessionOptions(); options.intra_op_num_threads=2; options.inter_op_num_threads=1
         raw=b''.join(p.read_bytes() for p in sorted(MODEL_DIR.glob('weights.part*')))
         self.model=ort.InferenceSession(raw,sess_options=options,providers=['CPUExecutionProvider'])

@@ -89,7 +89,7 @@ async def body(request):
 @app.get('/api/health')
 def health():
  get_harness()
- return {'ready':True,'detector':'original rules + candidate_003 MiniLM FP32 ONNX','speech_configured':bool(os.environ.get('DEEPGRAM_API_KEY')),'agent_configured':bool(os.environ.get('OPENROUTER_API_KEY'))}
+ return {'ready':True,'detector':'original rules + MiniLM v2 FP32 ONNX','speech_configured':bool(os.environ.get('DEEPGRAM_API_KEY')),'agent_configured':bool(os.environ.get('OPENROUTER_API_KEY'))}
 
 @app.post('/api/safety')
 async def safety(request:Request):
