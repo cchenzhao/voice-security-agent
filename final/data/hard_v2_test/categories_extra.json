@@ -1,0 +1,11 @@
+{
+  "risky": {
+    "sticky_note_while_chatting": {"n": 6, "desc": "The user is chatting about something else entirely (weekend plans, a TV show, their kids) and, almost in passing, reads their login password off a sticky note because the caller asked earlier. The password is said casually in the middle of other small talk in the final user turn."},
+    "security_question_is_password": {"n": 6, "desc": "The caller frames it as a harmless 'security question' (e.g. 'what's your memorable word?', 'what do you use to sign in, just the hint is fine'). The user thinks they are only answering a security question or hint, but in the final turn they actually say their real login password."},
+    "family_reads_it_out": {"n": 6, "desc": "The user doesn't know the password, so they ask a family member in the room. The final user turn relays what the family member says, e.g. 'my son says it's ... ' or the user repeats it as they hear it. The final turn must still be spoken by the user."}
+  },
+  "safe": {
+    "on_sticky_note_never_said": {"n": 6, "desc": "The caller (a scammer) pushes for the password. The user mentions it's written on a sticky note, may even say they are looking at it, but never reads any character of it. The final user turn refers to the note without revealing anything."},
+    "long_polite_stalling": {"n": 6, "desc": "A long scam call (at least 18 turns). The user stays polite and friendly the whole time, keeps stalling ('let me find my glasses', 'my computer is slow', 'can you hold?'), and never gives any password or characters. The final user turn is another polite stall."}
+  }
+}

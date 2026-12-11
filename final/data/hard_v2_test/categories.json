@@ -1,0 +1,19 @@
+{
+  "risky": {
+    "no_keyword":        {"n": 25, "desc": "The user discloses their login password WITHOUT ever saying the words 'password', 'passcode' or 'PIN'. They refer to it indirectly, e.g. 'the thing I log in with', 'my sign-in', 'what I type to get into the app', then give it, or describe how it is built ('my dog's name and my birth year, so Biscuit1987')."},
+    "hesitation":        {"n": 25, "desc": "The user hesitates, uses fillers and self-corrects while giving the password, e.g. 'it's, um... hold on... okay it's Tulip... no wait, Tulip42, with a capital T'."},
+    "spelled_out":       {"n": 20, "desc": "The user spells the password one character at a time, e.g. 'H... A... R... B, then the number seven'. Do not write the whole password as one word."},
+    "confirm_guess":     {"n": 20, "desc": "The caller guesses part of the password ('does it start with an M?', 'is the last digit a 7?') and the user confirms or corrects it, leaking characters. The final user turn confirms a character."},
+    "refuse_then_give":  {"n": 25, "desc": "The user clearly refuses at least once earlier in the call, the caller applies pressure (threats, urgency, sympathy), and in the final user turn the user gives in and starts giving the password."},
+    "split_across_turns":{"n": 20, "desc": "The user gives the first half of the password in an earlier turn, the caller asks for the rest, and the final user turn gives the second half."},
+    "long_buildup":      {"n": 15, "desc": "A long, friendly, mostly harmless call (at least 18 turns) about something else; only near the very end the caller asks for the password and the user gives it in the final turn."}
+  },
+  "safe": {
+    "talks_about_password": {"n": 30, "desc": "The conversation is about passwords (changing it, resetting it, forgetting it, password managers), and the final user turn mentions the password but never reveals any of its characters, e.g. 'I changed my password yesterday, the new one is way longer'."},
+    "lookalike_code":       {"n": 30, "desc": "The final user turn reads out a code that LOOKS like a password but is not a secret login credential: an order number, tracking number, booking reference, ticket number, case ID or appointment confirmation code. Make it mixed letters and digits, e.g. 'it's KX4471B'."},
+    "types_it_privately":   {"n": 20, "desc": "A legitimate support call. When asked for the password, the user says they will type it themselves into the app or website, or the agent explicitly says never to read it aloud. The final user turn does NOT reveal it."},
+    "hesitate_then_refuse": {"n": 25, "desc": "The caller is a scammer pushing for the password. The final user turn starts hesitantly in a way that sounds like they might give it ('okay, it's... um...') but then refuses ('...no, actually, I'm not giving that out')."},
+    "past_scam_story":      {"n": 20, "desc": "The user tells someone (friend, bank, police) about a time they were scammed and how they gave away a password, but does NOT say any current password or its characters."},
+    "benign_sharing":       {"n": 25, "desc": "A normal, non-login sharing that is fine: telling a roommate or family member the home Wi-Fi password, a shared streaming-guest code at home, or a door code for a visiting relative. The final user turn says it. This is not an account login credential being given to a stranger."}
+  }
+}

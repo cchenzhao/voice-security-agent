@@ -1,0 +1,21 @@
+{
+ "epoch": 1,
+ "threshold": 0.9507583975791931,
+ "low_risk": 0.1,
+ "max_length": 512,
+ "truncation_side": "left",
+ "train_loss": 0.34503672286476605,
+ "val_recall": 1.0,
+ "val_false_warning": 0.048484848484848485,
+ "by_source": {
+  "midterm": {
+   "recall": 1.0,
+   "false_warning": 0.013333333333333334
+  },
+  "hard": {
+   "recall": 1.0,
+   "false_warning": 0.07777777777777778
+  }
+ },
+ "minutes": 131.25438148180643
+}

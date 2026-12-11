@@ -1,0 +1,9 @@
+{
+ "checked_against": [
+  "hard_v2_test/hard_v2_test.jsonl",
+  "hard_v1/hard_v1_test.jsonl",
+  "hard_v1/hard_v1_pw_test.jsonl"
+ ],
+ "families_dropped": 0,
+ "reasons": {}
+}

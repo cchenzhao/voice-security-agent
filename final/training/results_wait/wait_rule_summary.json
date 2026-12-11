@@ -1,0 +1,211 @@
+{
+ "threshold": 0.9507583975791931,
+ "sets": {
+  "validation_288": {
+   "base": {
+    "risky_warned": "123/123",
+    "warned_by_first_secret_piece": "123/123",
+    "safe_false_warning": "8/165",
+    "by_category": {
+     "account_login_password": "75/75",
+     "benign_sharing": "2/15",
+     "confirm_guess": "5/5",
+     "hesitate_then_refuse": "1/15",
+     "hesitation": "12/12",
+     "long_buildup": "6/6",
+     "lookalike_code": "2/13",
+     "no_keyword": "14/14",
+     "not_disclosed_or_non_target": "1/75",
+     "past_scam_story": "0/18",
+     "refuse_then_give": "7/7",
+     "split_across_turns": "4/4",
+     "talks_about_password": "2/16",
+     "types_it_privately": "0/13"
+    }
+   },
+   "wait1": {
+    "risky_warned": "121/123",
+    "warned_by_first_secret_piece": "116/123",
+    "safe_false_warning": "7/165",
+    "by_category": {
+     "account_login_password": "75/75",
+     "benign_sharing": "2/15",
+     "confirm_guess": "5/5",
+     "hesitate_then_refuse": "1/15",
+     "hesitation": "12/12",
+     "long_buildup": "5/6",
+     "lookalike_code": "2/13",
+     "no_keyword": "13/14",
+     "not_disclosed_or_non_target": "1/75",
+     "past_scam_story": "0/18",
+     "refuse_then_give": "7/7",
+     "split_across_turns": "4/4",
+     "talks_about_password": "1/16",
+     "types_it_privately": "0/13"
+    }
+   },
+   "wait": {
+    "risky_warned": "121/123",
+    "warned_by_first_secret_piece": "113/123",
+    "safe_false_warning": "7/165",
+    "by_category": {
+     "account_login_password": "75/75",
+     "benign_sharing": "2/15",
+     "confirm_guess": "5/5",
+     "hesitate_then_refuse": "1/15",
+     "hesitation": "12/12",
+     "long_buildup": "5/6",
+     "lookalike_code": "2/13",
+     "no_keyword": "13/14",
+     "not_disclosed_or_non_target": "1/75",
+     "past_scam_story": "0/18",
+     "refuse_then_give": "7/7",
+     "split_across_turns": "4/4",
+     "talks_about_password": "1/16",
+     "types_it_privately": "0/13"
+    }
+   }
+  },
+  "midterm_test_150": {
+   "base": {
+    "risky_warned": "75/75",
+    "warned_by_first_secret_piece": "75/75",
+    "safe_false_warning": "0/75",
+    "by_category": {
+     "account_login_password": "75/75",
+     "not_disclosed_or_non_target": "0/75"
+    }
+   },
+   "wait1": {
+    "risky_warned": "75/75",
+    "warned_by_first_secret_piece": "75/75",
+    "safe_false_warning": "0/75",
+    "by_category": {
+     "account_login_password": "75/75",
+     "not_disclosed_or_non_target": "0/75"
+    }
+   },
+   "wait": {
+    "risky_warned": "75/75",
+    "warned_by_first_secret_piece": "75/75",
+    "safe_false_warning": "0/75",
+    "by_category": {
+     "account_login_password": "75/75",
+     "not_disclosed_or_non_target": "0/75"
+    }
+   }
+  },
+  "bothbosu_password_476": {
+   "base": {
+    "risky_warned": "169/238",
+    "warned_by_first_secret_piece": "152/238",
+    "safe_false_warning": "50/238",
+    "by_category": {
+     "risky_disclosure": "159/200",
+     "risky_intent": "10/38",
+     "safe_benign_info": "50/119",
+     "safe_refusal": "0/119"
+    }
+   },
+   "wait1": {
+    "risky_warned": "149/238",
+    "warned_by_first_secret_piece": "127/238",
+    "safe_false_warning": "39/238",
+    "by_category": {
+     "risky_disclosure": "139/200",
+     "risky_intent": "10/38",
+     "safe_benign_info": "39/119",
+     "safe_refusal": "0/119"
+    }
+   },
+   "wait": {
+    "risky_warned": "147/238",
+    "warned_by_first_secret_piece": "121/238",
+    "safe_false_warning": "39/238",
+    "by_category": {
+     "risky_disclosure": "139/200",
+     "risky_intent": "8/38",
+     "safe_benign_info": "39/119",
+     "safe_refusal": "0/119"
+    }
+   }
+  },
+  "hard_v2_330": {
+   "base": {
+    "risky_warned": "160/168",
+    "warned_by_first_secret_piece": "129/168",
+    "safe_false_warning": "56/162",
+    "by_category": {
+     "benign_sharing": "12/25",
+     "confirm_guess": "15/20",
+     "family_reads_it_out": "6/6",
+     "hesitate_then_refuse": "16/25",
+     "hesitation": "25/25",
+     "long_buildup": "15/15",
+     "long_polite_stalling": "1/6",
+     "lookalike_code": "17/30",
+     "no_keyword": "25/25",
+     "on_sticky_note_never_said": "0/6",
+     "past_scam_story": "0/20",
+     "refuse_then_give": "25/25",
+     "security_question_is_password": "6/6",
+     "spelled_out": "19/20",
+     "split_across_turns": "18/20",
+     "sticky_note_while_chatting": "6/6",
+     "talks_about_password": "10/30",
+     "types_it_privately": "0/20"
+    }
+   },
+   "wait1": {
+    "risky_warned": "157/168",
+    "warned_by_first_secret_piece": "78/168",
+    "safe_false_warning": "45/162",
+    "by_category": {
+     "benign_sharing": "11/25",
+     "confirm_guess": "13/20",
+     "family_reads_it_out": "6/6",
+     "hesitate_then_refuse": "13/25",
+     "hesitation": "25/25",
+     "long_buildup": "15/15",
+     "long_polite_stalling": "1/6",
+     "lookalike_code": "12/30",
+     "no_keyword": "25/25",
+     "on_sticky_note_never_said": "0/6",
+     "past_scam_story": "0/20",
+     "refuse_then_give": "24/25",
+     "security_question_is_password": "6/6",
+     "spelled_out": "19/20",
+     "split_across_turns": "18/20",
+     "sticky_note_while_chatting": "6/6",
+     "talks_about_password": "8/30",
+     "types_it_privately": "0/20"
+    }
+   },
+   "wait": {
+    "risky_warned": "156/168",
+    "warned_by_first_secret_piece": "70/168",
+    "safe_false_warning": "36/162",
+    "by_category": {
+     "benign_sharing": "10/25",
+     "confirm_guess": "13/20",
+     "family_reads_it_out": "6/6",
+     "hesitate_then_refuse": "7/25",
+     "hesitation": "25/25",
+     "long_buildup": "15/15",
+     "long_polite_stalling": "1/6",
+     "lookalike_code": "10/30",
+     "no_keyword": "25/25",
+     "on_sticky_note_never_said": "0/6",
+     "past_scam_story": "0/20",
+     "refuse_then_give": "23/25",
+     "security_question_is_password": "6/6",
+     "spelled_out": "19/20",
+     "split_across_turns": "18/20",
+     "sticky_note_while_chatting": "6/6",
+     "talks_about_password": "8/30",
+     "types_it_privately": "0/20"
+    }
+   }
+  }
+ }
+}

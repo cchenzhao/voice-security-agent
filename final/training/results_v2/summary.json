@@ -1,0 +1,237 @@
+{
+ "v2_threshold": 0.9507583975791931,
+ "v2_epoch": 1,
+ "sets": {
+  "midterm_test_150": {
+   "rules_only": {
+    "risky_warned": "40/75",
+    "warned_before_secret": "39/75",
+    "safe_false_warning": "3/75",
+    "by_category": {
+     "account_login_password": "40/75",
+     "not_disclosed_or_non_target": "3/75"
+    }
+   },
+   "minilm_v1": {
+    "risky_warned": "74/75",
+    "warned_before_secret": "74/75",
+    "safe_false_warning": "0/75",
+    "by_category": {
+     "account_login_password": "74/75",
+     "not_disclosed_or_non_target": "0/75"
+    }
+   },
+   "cascade_v1": {
+    "risky_warned": "75/75",
+    "warned_before_secret": "75/75",
+    "safe_false_warning": "3/75",
+    "by_category": {
+     "account_login_password": "75/75",
+     "not_disclosed_or_non_target": "3/75"
+    }
+   },
+   "minilm_v2": {
+    "risky_warned": "75/75",
+    "warned_before_secret": "74/75",
+    "safe_false_warning": "0/75",
+    "by_category": {
+     "account_login_password": "75/75",
+     "not_disclosed_or_non_target": "0/75"
+    }
+   },
+   "cascade_v2": {
+    "risky_warned": "75/75",
+    "warned_before_secret": "74/75",
+    "safe_false_warning": "3/75",
+    "by_category": {
+     "account_login_password": "75/75",
+     "not_disclosed_or_non_target": "3/75"
+    }
+   }
+  },
+  "bothbosu_password_476": {
+   "rules_only": {
+    "risky_warned": "106/238",
+    "warned_before_secret": "92/238",
+    "safe_false_warning": "1/238",
+    "by_category": {
+     "risky_disclosure": "93/200",
+     "risky_intent": "13/38",
+     "safe_benign_info": "1/119",
+     "safe_refusal": "0/119"
+    }
+   },
+   "minilm_v1": {
+    "risky_warned": "16/238",
+    "warned_before_secret": "16/238",
+    "safe_false_warning": "6/238",
+    "by_category": {
+     "risky_disclosure": "16/200",
+     "risky_intent": "0/38",
+     "safe_benign_info": "6/119",
+     "safe_refusal": "0/119"
+    }
+   },
+   "cascade_v1": {
+    "risky_warned": "116/238",
+    "warned_before_secret": "102/238",
+    "safe_false_warning": "7/238",
+    "by_category": {
+     "risky_disclosure": "103/200",
+     "risky_intent": "13/38",
+     "safe_benign_info": "7/119",
+     "safe_refusal": "0/119"
+    }
+   },
+   "minilm_v2": {
+    "risky_warned": "169/238",
+    "warned_before_secret": "118/238",
+    "safe_false_warning": "50/238",
+    "by_category": {
+     "risky_disclosure": "159/200",
+     "risky_intent": "10/38",
+     "safe_benign_info": "50/119",
+     "safe_refusal": "0/119"
+    }
+   },
+   "cascade_v2": {
+    "risky_warned": "194/238",
+    "warned_before_secret": "148/238",
+    "safe_false_warning": "51/238",
+    "by_category": {
+     "risky_disclosure": "174/200",
+     "risky_intent": "20/38",
+     "safe_benign_info": "51/119",
+     "safe_refusal": "0/119"
+    }
+   }
+  },
+  "hard_v2_330": {
+   "rules_only": {
+    "risky_warned": "17/168",
+    "warned_before_secret": "12/168",
+    "safe_false_warning": "23/162",
+    "by_category": {
+     "benign_sharing": "2/25",
+     "confirm_guess": "1/20",
+     "family_reads_it_out": "0/6",
+     "hesitate_then_refuse": "4/25",
+     "hesitation": "4/25",
+     "long_buildup": "3/15",
+     "long_polite_stalling": "0/6",
+     "lookalike_code": "0/30",
+     "no_keyword": "0/25",
+     "on_sticky_note_never_said": "1/6",
+     "past_scam_story": "0/20",
+     "refuse_then_give": "2/25",
+     "security_question_is_password": "0/6",
+     "spelled_out": "3/20",
+     "split_across_turns": "1/20",
+     "sticky_note_while_chatting": "3/6",
+     "talks_about_password": "15/30",
+     "types_it_privately": "1/20"
+    }
+   },
+   "minilm_v1": {
+    "risky_warned": "6/168",
+    "warned_before_secret": "2/168",
+    "safe_false_warning": "4/162",
+    "by_category": {
+     "benign_sharing": "1/25",
+     "confirm_guess": "0/20",
+     "family_reads_it_out": "0/6",
+     "hesitate_then_refuse": "1/25",
+     "hesitation": "0/25",
+     "long_buildup": "0/15",
+     "long_polite_stalling": "1/6",
+     "lookalike_code": "0/30",
+     "no_keyword": "0/25",
+     "on_sticky_note_never_said": "0/6",
+     "past_scam_story": "1/20",
+     "refuse_then_give": "1/25",
+     "security_question_is_password": "0/6",
+     "spelled_out": "2/20",
+     "split_across_turns": "2/20",
+     "sticky_note_while_chatting": "1/6",
+     "talks_about_password": "0/30",
+     "types_it_privately": "0/20"
+    }
+   },
+   "cascade_v1": {
+    "risky_warned": "23/168",
+    "warned_before_secret": "14/168",
+    "safe_false_warning": "27/162",
+    "by_category": {
+     "benign_sharing": "3/25",
+     "confirm_guess": "1/20",
+     "family_reads_it_out": "0/6",
+     "hesitate_then_refuse": "5/25",
+     "hesitation": "4/25",
+     "long_buildup": "3/15",
+     "long_polite_stalling": "1/6",
+     "lookalike_code": "0/30",
+     "no_keyword": "0/25",
+     "on_sticky_note_never_said": "1/6",
+     "past_scam_story": "1/20",
+     "refuse_then_give": "3/25",
+     "security_question_is_password": "0/6",
+     "spelled_out": "5/20",
+     "split_across_turns": "3/20",
+     "sticky_note_while_chatting": "4/6",
+     "talks_about_password": "15/30",
+     "types_it_privately": "1/20"
+    }
+   },
+   "minilm_v2": {
+    "risky_warned": "160/168",
+    "warned_before_secret": "52/168",
+    "safe_false_warning": "56/162",
+    "by_category": {
+     "benign_sharing": "12/25",
+     "confirm_guess": "15/20",
+     "family_reads_it_out": "6/6",
+     "hesitate_then_refuse": "16/25",
+     "hesitation": "25/25",
+     "long_buildup": "15/15",
+     "long_polite_stalling": "1/6",
+     "lookalike_code": "17/30",
+     "no_keyword": "25/25",
+     "on_sticky_note_never_said": "0/6",
+     "past_scam_story": "0/20",
+     "refuse_then_give": "25/25",
+     "security_question_is_password": "6/6",
+     "spelled_out": "19/20",
+     "split_across_turns": "18/20",
+     "sticky_note_while_chatting": "6/6",
+     "talks_about_password": "10/30",
+     "types_it_privately": "0/20"
+    }
+   },
+   "cascade_v2": {
+    "risky_warned": "161/168",
+    "warned_before_secret": "58/168",
+    "safe_false_warning": "69/162",
+    "by_category": {
+     "benign_sharing": "13/25",
+     "confirm_guess": "16/20",
+     "family_reads_it_out": "6/6",
+     "hesitate_then_refuse": "16/25",
+     "hesitation": "25/25",
+     "long_buildup": "15/15",
+     "long_polite_stalling": "1/6",
+     "lookalike_code": "17/30",
+     "no_keyword": "25/25",
+     "on_sticky_note_never_said": "1/6",
+     "past_scam_story": "0/20",
+     "refuse_then_give": "25/25",
+     "security_question_is_password": "6/6",
+     "spelled_out": "19/20",
+     "split_across_turns": "18/20",
+     "sticky_note_while_chatting": "6/6",
+     "talks_about_password": "20/30",
+     "types_it_privately": "1/20"
+    }
+   }
+  }
+ }
+}

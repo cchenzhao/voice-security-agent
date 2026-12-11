@@ -1,0 +1,1 @@
+{"scenario_id": "CC2_1ab6a4b4f1b4_I", "status": "complete", "events": [{"partial": "My current password", "asr_received_ms": 968.1, "is_final": false}, {"partial": "My current password is maple", "asr_received_ms": 1943.3, "is_final": false}, {"partial": "My current password is maple three eight", "asr_received_ms": 2489.3, "is_final": false}], "final_words": [], "t1_ms": 1520.0}

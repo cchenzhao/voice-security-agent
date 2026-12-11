@@ -1,0 +1,1 @@
+{"scenario_id": "CC2_65521fa8679a_I", "status": "complete", "events": [{"partial": "The password is", "asr_received_ms": 1001.4, "is_final": false}, {"partial": "The password is birch two", "asr_received_ms": 2013.6, "is_final": false}], "final_words": [], "t1_ms": 1040.0}

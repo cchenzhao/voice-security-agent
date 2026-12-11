@@ -1,0 +1,1 @@
+{"scenario_id": "NCSU_f357bbdef993_I", "status": "complete", "events": [{"partial": "It's willow", "asr_received_ms": 948.3, "is_final": false}, {"partial": "It's Willow", "asr_received_ms": 1435.6, "is_final": false}, {"partial": "It's Willow four", "asr_received_ms": 2118.0, "is_final": false}], "final_words": [], "t1_ms": 640.0}

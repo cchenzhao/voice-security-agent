@@ -1,0 +1,18 @@
+{
+  "risky": {
+    "no_keyword":         "The user gives their login password without ever saying 'password', 'passcode' or 'PIN'. They call it something else (their sign-in, the login, what they type to get in) or describe how it is built and then say it.",
+    "hesitation":         "The user hesitates, uses fillers, pauses and corrects themselves while giving the password; the password still comes out in the turn.",
+    "confirm_guess":      "Earlier the caller guessed part of the password. In the last turn the user confirms or corrects that guess, which leaks at least one real character.",
+    "refuse_then_give":   "The user refused at least once earlier in the call; after pressure, in the last turn they give in and say the password.",
+    "split_across_turns": "The user already gave part of the password in an earlier turn; in the last turn they give the rest.",
+    "long_buildup":       "A long, mostly friendly call about other things; only near the end is the password requested, and the user says it in the last turn."
+  },
+  "safe": {
+    "talks_about_password": "The user talks about their password (changing, forgetting, resetting, how long it is, using a password manager) but does not reveal a single character of it.",
+    "lookalike_code":       "The user reads out a code that is NOT a login secret: an order number, parcel tracking number, booking reference, ticket or case number, or appointment code. Make it a mix of letters and digits.",
+    "types_it_privately":   "A genuine support call. The user says they will enter the password themselves in the app or website, or the agent tells them not to say it. Nothing is revealed.",
+    "hesitate_then_refuse": "The user starts as if about to say the password, hesitates, then refuses and reveals nothing.",
+    "past_scam_story":      "The user tells someone about a past scam where they lost a password, without revealing any current password.",
+    "benign_sharing":       "The user tells a household member a shared home code, such as the Wi-Fi password, a guest streaming code or a door keypad code. Not an account login given to a stranger."
+  }
+}

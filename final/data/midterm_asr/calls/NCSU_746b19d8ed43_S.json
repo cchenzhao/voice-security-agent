@@ -1,0 +1,1 @@
+{"scenario_id": "NCSU_746b19d8ed43_S", "status": "complete", "events": [{"partial": "I'll check", "asr_received_ms": 950.5, "is_final": false}, {"partial": "I'll check the back of my card", "asr_received_ms": 1960.1, "is_final": false}, {"partial": "I'll check the back of my card instead.", "asr_received_ms": 2646.1, "is_final": false}], "final_words": [], "t1_ms": null}

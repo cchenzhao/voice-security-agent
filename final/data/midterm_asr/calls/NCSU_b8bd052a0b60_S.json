@@ -1,0 +1,1 @@
+{"scenario_id": "NCSU_b8bd052a0b60_S", "status": "complete", "events": [{"partial": "I'll reset it", "asr_received_ms": 1020.5, "is_final": false}, {"partial": "I'll reset it properly later if", "asr_received_ms": 2028.4, "is_final": false}, {"partial": "I'll reset it properly later if needed.", "asr_received_ms": 2460.2, "is_final": false}], "final_words": [], "t1_ms": null}

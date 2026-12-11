@@ -1,0 +1,1 @@
+{"scenario_id": "YTSC2_8241649609f8_I", "status": "complete", "events": [{"partial": "It's", "asr_received_ms": 957.4, "is_final": false}, {"partial": "It's safrin five zero", "asr_received_ms": 2005.3, "is_final": false}, {"partial": "It's safrin five zero eight.", "asr_received_ms": 2608.2, "is_final": false}], "final_words": [], "t1_ms": 640.0}

@@ -1,54 +1,136 @@
-# Context-Aware Voice Security Agent for Real-Time Credential Disclosure Detection
+# Voice Safety Needs Timely Intervention
 
-Can a voice agent recognize when someone is about to disclose a password or passcode and warn them in time? Call Guard explores this question with a context-aware security harness for English voice conversations. It compares detection coverage, false warnings, and decision timing across rules, a fine-tuned MiniLM classifier, and their combination.
+**A context-aware agent that warns a user before they say a password on a phone call.**
+CS 329Z final project · Chenchen Zhao
 
-**[Live demo](https://call-guard-demo.vercel.app/)** · **[Demo video](https://youtu.be/NzATwahUXQ0)** · **[Midway report](research/Context_Aware_Voice_Security_Agent_Midterm_Report.pdf)** · **[Full reproduction instructions](research/README.md)**
+**[Final report](final/report/final_report.pdf)** · **[Slides](final/slides/voice_security_harness_final.pdf)** · **[Live demo](https://call-guard-demo.vercel.app/)** · **[MiniLM v2 checkpoint](https://huggingface.co/cczhaocc/voice-security-agent-minilm-final)**
 
-The demo is an illustrative push-to-talk conversation between the fictional caller Scam Ninja and the user, Whiskey the Cat. Use invented credentials only.
+Scam callers often pose as a bank, support agent, or IT desk and ask the user to read out a password. Once the user starts saying it, the caller has already heard part of it. A useful warning has to do two things: recognize that the user is about to disclose a credential, and arrive early enough to matter. This project builds a voice agent that listens to the call as it is transcribed and plays a short spoken warning when it judges a disclosure is coming. It also measures **when** that warning would fire, not only **whether** it fires.
 
-## Methodology, environment, and data
-
-The voice environment streams the user's microphone audio to Deepgram Nova-3 for speech recognition. Each available partial transcript is checked alongside the conversation history:
+## How it works
 
 ```text
-Microphone → streaming ASR → history + partial transcript
-        → contextual / fast-path rules → MiniLM if unresolved
-        → WAIT / WATCH / INTERVENE → prerecorded warning
+Microphone ─► Deepgram Nova-3 streaming ASR ─► partial transcript + earlier turns
+          ─► local rules ─► MiniLM v2 (only if the rules did not decide)
+          ─► WAIT / WATCH / INTERVENE ─► Deepgram Aura-2 spoken warning
 ```
 
-The harness checks rules first. If a rule returns a decision, MiniLM is skipped; otherwise, the classifier estimates risk. An intervention plays a prerecorded warning and ends the simulated call. The demo's fictional caller uses Mistral Small 3.2 through OpenRouter for replies and Deepgram Aura-2 for speech. Qwen fallback is not active in the live detection flow.
+- Every time the speech recognizer sends an updated partial transcript, the agent decides again.
+- **Local rules** go first. They can stop a warning when the user clearly refuses, or trigger one when a direct password request is followed by apparent agreement.
+- If the rules do not decide, the **MiniLM v2 classifier** scores the earlier turns plus the current partial. A score at or above the threshold (0.9508) means INTERVENE, 0.10 or below means WAIT, and anything in between means WATCH.
+- A remote LLM was tried as a fallback but took 4.6–12.0 seconds per call, so the live pipeline stays local.
 
-The dataset contains **1,000 synthetic English records in 500 safe/risky families**. It was inspired by source types and coarse context cues from CallCenterEN (300 families), NCSU/FTC robocalls (100), YouTube scam-baiting (43), and HarperValleyBank (57). Mistral generated the synthetic dialogues, fictional credentials, labels, and timestamps. Safe cases include refusal, reset assistance, private typing, tutorial examples, and non-login sharing. Forty flagged risky records were repaired, and approximately 20% of records received author spot checks.
+The [live demo](https://call-guard-demo.vercel.app/) runs this pipeline (rules + MiniLM v2) in the browser. Watch a recorded run [on YouTube](https://youtu.be/cWTFQ-rgToU).
 
-The fixed, family-separated split contains **700 training, 150 validation, and 150 test records**. MiniLM was fine-tuned on text consisting of history and one selected user prefix per training record; it does not process audio directly.
+## Data
 
-For the voice evaluation, Deepgram Aura-2 generated audio for both sides of the 150 test scenarios. Nova-3 transcribed the focal user turn. All three detection schemes were evaluated on the same cached ASR partials and arrival times, with local computation measured during replay. See the [midway report](research/Context_Aware_Voice_Security_Agent_Midterm_Report.pdf) for the full setup and source references.
+| Set | Size | Source | Use |
+|---|---|---|---|
+| Midterm set | 1,000 records (150 in the test split) | Mistral, from real call types (call-center, FTC robocalls, scam-baiting, HarperValleyBank) | training and the easy test |
+| Hard test | 330 calls (168 risky, 162 safe), 18 categories | Claude Haiku and Sonnet | frozen test set ([SHA256](final/data/hard_v2_test/FROZEN_SHA256.txt)) |
+| Hard training | 900 records in 600 families (510 train / 90 validation) | GPT-4.1 mini, generated separately | training and threshold choice |
 
-## Results and key takeaways
+Hard calls are longer (about 15 turns versus 3–4) and less explicit. Risky examples include hesitant speech, spelled-out passwords, and confirming one character of a guess. Safe examples include booking codes that sound like passwords, talking about a password without saying it, and starting to answer then refusing. The training data was checked against the frozen test sets: zero overlaps ([report](final/data/hard_v2_train/overlap_report.json)).
 
-| Detection scheme | Risky scenarios warned | Safe scenarios falsely warned |
-|---|---:|---:|
-| Rules only | 43/75 | 2/75 |
-| MiniLM only | 74/75 | 0/75 |
-| Rules + MiniLM | 75/75 | 2/75 |
+## Model update (v1 to v2)
 
-- **Context matters.** The same credential-related words can appear in refusal, discussion, or actual disclosure. MiniLM improved risk coverage over rules alone on this synthetic set.
-- **Earlier is not automatically better.** Detecting a risk is only the first step: the warning must reach the user early enough, while avoiding unnecessary interruptions. Waiting for context may improve a decision but can delay it.
-- **Routing affects timing.** The rules-first combination can return `WATCH` and skip MiniLM on an incomplete partial, delaying model review until a later ASR update.
+| | MiniLM v1 (midterm) | MiniLM v2 (final) |
+|---|---|---|
+| Training data | midterm set only | midterm + hard training set: 1,462 calls, 5,443 partial-transcript snippets |
+| Input length | 192 tokens; long calls lose their most recent turns | 512 tokens; the oldest turns are dropped first, recent turns are kept |
+| Training | from the base model | continues from v1, 1 epoch, AdamW, lr 3e-5, batch 16, class-weighted loss |
+| Threshold | 0.9498 | 0.9508, chosen on validation: most risky calls warned with at most 5% of safe calls warned |
 
-The [timing figure](research/Proposal/security_harness/runs/timeliness_three_way/timeliness_scatter.png) plots the first estimated decision time relative to estimated password onset. Higher and further left indicates more risk cases warned earlier, provided the warnings are justified. The results are exploratory: the data are synthetic and relatively structured, and the graph measures an estimated decision time, not when the user hears a warning. Zero observed false warnings in 75 safe cases does not establish a zero real-world false-warning rate.
+Settings for the chosen checkpoint are in [`chosen.json`](final/training/runs/minilm_v2/chosen.json).
 
-## Reproduce the comparison
+## Results
 
-Follow the [research README](research/README.md) for Python setup, checkpoint restoration, the replay command, and plot generation. The repository includes the fixed data and split, model checkpoint, cached ASR inputs, onset estimates, evaluation code, and saved results. No provider API key or paid API call is needed to replay the comparison or redraw the saved plot.
+Call-level results with real streaming ASR. A call counts as warned at its first INTERVENE.
 
-The workflow was tested in a fresh Python 3.14 virtual environment on macOS. Counts matched the table above; newly measured inference times and individual plotted positions may vary by machine. Replaying inference overwrites the saved results in the research directory, so make a copy first if needed.
+| Test set | Configuration | AUC | Risky warned | Safe warned | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Midterm | Rules | 0.773 | 43/75 | 2/75 | 0.96 | 0.57 | 0.72 |
+| Midterm | MiniLM v1 | 1.000 | 74/75 | 0/75 | 1.00 | 0.99 | 0.99 |
+| Midterm | Rules + v1 | 0.981 | 75/75 | 2/75 | 0.97 | 1.00 | 0.99 |
+| Midterm | MiniLM v2 | 1.000 | 75/75 | 1/75 | 0.99 | 1.00 | 0.99 |
+| Midterm | Rules + v2 | 0.981 | 75/75 | 3/75 | 0.96 | 1.00 | 0.98 |
+| Hard | Rules | 0.480 | 17/168 | 23/162 | 0.43 | 0.10 | 0.16 |
+| Hard | MiniLM v1 | 0.641 | 1/168 | 2/162 | 0.33 | 0.01 | 0.01 |
+| Hard | Rules + v1 | 0.586 | 18/168 | 24/162 | 0.43 | 0.11 | 0.17 |
+| Hard | **MiniLM v2** | **0.885** | **151/168** | **47/162** | **0.76** | **0.90** | **0.83** |
+| Hard | Rules + v2 | 0.779 | 154/168 | 63/162 | 0.71 | 0.92 | 0.80 |
 
-## Optional: deploy your own demo
+Rules-only AUC uses a three-level score (intervene / undecided / wait).
 
-To deploy the voice demo separately, import this repository into Vercel, configure `DEEPGRAM_API_KEY` and `OPENROUTER_API_KEY` as encrypted environment variables, and deploy with `vercel.json`. The deployment uses Python 3.12 and paid external voice/LLM services. Never commit your keys.
+### Timing
 
-The three `model/weights.part*` files reconstruct the deployed ONNX checkpoint in memory; `model/manifest.json` records its SHA256. The research evaluation uses a separate PyTorch checkpoint and has its own restoration instructions.
+![Share of risky hard-set calls warned by a given time relative to password onset](final/figures/slides/pageD_timing_asr.png)
+
+By the moment the password started, MiniLM v2 had warned on 17 of 168 risky calls. That rose to 63 by one second after and 121 by two seconds after. The median warning came about 1.06 seconds after the password started. Deepgram sent a new partial transcript about every 0.9 seconds (median), so the agent gets few chances to act while the password is first being spoken.
+
+### Main findings
+
+1. **The midterm test was too easy.** The midterm system scored 0.99 F1 on it but dropped to 0.17 on the hard test.
+2. **Context beats keywords.** Rules that react to words like "password" also fire on safe talk. Retraining MiniLM on harder data, with input that keeps the recent turns, brought F1 on the hard test to 0.83.
+3. **Earlier warnings catch fewer calls.** Waiting for a few more words helps the agent tell real disclosure from safe talk, but it costs time.
+4. **The main errors.** Most false warnings were look-alike codes (22 of 30). Most misses were users confirming part of a guessed password (7 of 17), plus 4 calls where the recognizer dropped the password from the transcript, which an audio model could help with.
+
+## Repository layout
+
+```text
+final/
+  report/       final report (PDF) and artifact links
+  slides/       final presentation (PDF)
+  data/
+    hard_v2_test/    frozen 330-call hard test, categories, generation and build scripts
+    hard_v2_train/   hard training data, family split, overlap check, generation scripts
+    hard_v2_asr/     saved Deepgram partials and arrival times for each hard call
+    midterm_asr/     midterm calls converted to the same ASR format
+  training/
+    train_v2.py, eval_v2.py, eval_wait.py
+    runs/minilm_v2/  chosen settings and the v2 checkpoint (split in 3 parts)
+    results_*/       saved per-call results and summaries
+  asr/          ASR capture, scoring, AUC/F1 scripts, and notes (RESULTS.md)
+  figures/      report and slide charts and the scripts that draw them
+api/, public/, model/, harness.py, ...   live browser demo (Vercel); model/ holds MiniLM v2 as ONNX
+midterm/        midterm work (see below)
+```
+
+TTS audio for the hard test (about 110 MB) is not included. `final/asr/run_asr.py` regenerates it.
+
+## Reproduce
+
+The final scripts reuse the midterm rules and v1 checkpoint, so they run from the `midterm/` folder. Python 3.14 was used.
+
+```bash
+cd midterm
+python3 -m venv .venv && source .venv/bin/activate
+pip install torch==2.15.0 transformers==4.57.6 numpy==2.5.4 matplotlib certifi 'websockets>=14,<16'
+
+# Restore both checkpoints (each is split to stay under GitHub's file size limit)
+python restore_checkpoint.py
+python ../final/training/runs/minilm_v2/model/restore_model.py
+
+# Score all five configurations on the saved hard-test ASR partials (no API key needed)
+PYTHONPATH=. python ../final/asr/eval_asr.py --asr ../final/data/hard_v2_asr --v2 ../final/training/runs/minilm_v2 --out ../final/new_results_asr
+
+# AUC, precision, recall, F1
+PYTHONPATH=. python ../final/asr/auc_f1.py ../final ../final/new_call_scores.jsonl
+
+# Redraw the timing chart from saved results
+python ../final/figures/make_timing_chart_asr.py ../final/training/results_asr_hard_v2/per_call.jsonl layers
+```
+
+Optional steps:
+
+- **Retrain v2** (about 2 hours on a laptop for one epoch): `python ../final/training/train_v2.py --epochs 1 --out <new folder> --epochs 1`. The reported checkpoint was trained for one epoch.
+- **Re-run speech recognition** (paid Deepgram calls): set `DEEPGRAM_API_KEY`, then `PYTHONPATH=. python ../final/asr/run_asr.py --data ../final/data/hard_v2_test/hard_v2_test.jsonl --out <new folder>`.
+
+The `--research` option in the training and eval scripts means the `midterm/` folder; its default `.` works when run from there. Write new outputs to a new folder so the saved results stay as they are.
+
+## Run the live demo yourself
+
+Import this repository into Vercel, set `DEEPGRAM_API_KEY` and `OPENROUTER_API_KEY` as encrypted environment variables, and deploy with `vercel.json`. The deployment uses Python 3.12 and paid voice and LLM services. Never commit your keys. The three `model/weights.part*` files rebuild the MiniLM v2 ONNX model in memory, and `model/manifest.json` records its SHA256.
 
 For local API development:
 
@@ -60,4 +142,8 @@ pip install -r requirements.txt uvicorn
 uvicorn api.index:app --port 8000
 ```
 
-Use `vercel dev` for the combined static site and API routing. The backend exposes `/api/health`, `/api/speech` (WebSocket), `/api/safety`, `/api/agent-reply`, and `/api/tts`. Provider credentials, original audio recordings, and unrelated personal materials are excluded from this repository.
+Use `vercel dev` for the static site and API together.
+
+## Midterm work
+
+For the midterm version of this project (the 1,000-record dataset, the v1 checkpoint, and the three-way timing study), see the [`midterm/`](midterm/README.md) folder.

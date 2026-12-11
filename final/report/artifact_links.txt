@@ -1,0 +1,11 @@
+Voice Safety Needs Timely Intervention
+CS 329Z Final Project | Chenchen Zhao
+
+Voice Security Agent project repository
+https://github.com/cchenzhao/voice-security-agent
+
+Call Guard browser demo
+https://call-guard-demo.vercel.app/
+
+MiniLM v2 checkpoint on Hugging Face
+https://huggingface.co/cczhaocc/voice-security-agent-minilm-final

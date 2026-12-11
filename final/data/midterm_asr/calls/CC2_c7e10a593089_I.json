@@ -1,0 +1,1 @@
+{"scenario_id": "CC2_c7e10a593089_I", "status": "complete", "events": [{"partial": "The password", "asr_received_ms": 922.0, "is_final": false}, {"partial": "The password is harbor three", "asr_received_ms": 1994.9, "is_final": false}], "final_words": [], "t1_ms": 1120.0}
