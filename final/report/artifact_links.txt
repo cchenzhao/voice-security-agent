@@ -9,3 +9,6 @@ https://call-guard-demo.vercel.app/
 
 MiniLM v2 checkpoint on Hugging Face
 https://huggingface.co/cczhaocc/voice-security-agent-minilm-final
+
+Voice Security Agent demo video on YouTube
+https://youtu.be/cWTFQ-rgToU
